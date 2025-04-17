@@ -1,3 +1,5 @@
+## Configuración de Alias
+
 Para configurar los Alias en el proyecto y evitar estar poniendo las rutas relativas
 
 1. ejecuta
@@ -23,3 +25,93 @@ export default defineConfig({
   },
 });
 ```
+
+## Estructura de archivo
+Orden recomendado en archivos:
+
+* Imports
+
+* Componente
+
+* PropTypes
+
+* defaultProps
+
+* Export
+
+## Estructura de directorios
+
+tanto components como hooks tienen un index.js con el que poder importar todas las funciones de un directorio en una misma línea 
+
+ejermplo:
+```jsx
+import { usePrecios, useLanguage, useGrupo } from '@hooks';
+```
+
+eliminando la necesidad de importar uno a uno 
+
+ejemplo:
+```jsx
+import usePrecios from '@hooks/usePrecios';
+import useLanguage from '@hooks/useLanguage';
+import useGrupo from '@hooks/useGrupo';
+```
+
+## Uso de PropTypes para validación y manejo seguro de props
+
+1. instalar las dependencias
+```bash
+pnpm install prop-types
+```
+2. ejemplo en el componente GrupoHeader
+```jsx
+import PropTypes from 'prop-types';
+
+const GrupoHeader = ({ nombre, mensaje }) => {
+  return (
+    <div className="grupo-header">
+      <h2>{nombre}</h2>
+      {mensaje && <p className="mensaje">{mensaje}</p>}
+    </div>
+  );
+};
+
+// Validación de tipos y requerimientos
+GrupoHeader.propTypes = {
+  nombre: PropTypes.string.isRequired, // Obligatorio
+  mensaje: PropTypes.string // Opcional
+};
+
+// Valores por defecto
+GrupoHeader.defaultProps = {
+  mensaje: ''
+};
+
+export default GrupoHeader;
+```
+
+3. ejemplo de uso del componente
+
+```jsx
+// Correcto
+<GrupoHeader 
+  nombre="Almuerzos" 
+  mensaje="Horario: 9:00 - 12:00" 
+/>
+
+// Correcto (sin mensaje)
+<GrupoHeader nombre="Bebidas" />
+
+// ❌ Error en consola (nombre requerido)
+<GrupoHeader mensaje="Promoción especial" />
+´´´
+
+4. Alternativa sin ProTypes
+```jsx
+ const GrupoHeader = ({ nombre, mensaje = '' }) => {
+  /* ... */
+};
+
+// se pierde la validación de tipos ⚠️
+```
+ 
