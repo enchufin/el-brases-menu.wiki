@@ -168,6 +168,10 @@ ItemPrecios.propTypes = {
   formatos: PropTypes.arrayOf(PropTypes.string) // Array de strings opcional
 };
 
+ItemPrecios.defaultProps = {
+  formatos: null // Si no se pasan formatos, será null
+};
+
 export default ItemPrecios;
 
 
