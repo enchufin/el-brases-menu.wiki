@@ -88,6 +88,7 @@ GrupoHeader.defaultProps = {
 };
 
 export default GrupoHeader;
+
 ```
 
 3. ejemplo de uso del componente
@@ -104,7 +105,7 @@ export default GrupoHeader;
 
 // ❌ Error en consola (nombre requerido)
 <GrupoHeader mensaje="Promoción especial" />
-´´´
+```
 
 4. Alternativa sin ProTypes
 ```jsx
