@@ -95,3 +95,80 @@ Para evitar añadir ID individuales para un mismo caso. Se puede colocar un mism
   }
 }
 ```
+
+## Normalización de estructura en Precios
+
+1. Todos los items usan objetos (incluso si solo tienen un formato), para garantizar consistencia.
+2. Se introduce una clave `default` para items con un único formato/precio.
+3. Los formatos específicos (chupito, copa, etc.) solo se incluyen si existen.
+
+```json
+{
+  // Items con un solo formato → usan "default"
+  "agua_con_gas": { "default": 2.00 },
+  "gaseosa": { "default": 2.50 },
+  "refresco": { "default": 2.50 },
+  
+  // Items con múltiples formatos
+  "frangelico": {
+    "chupito": 3.50,
+    "copa": 6.00
+  },
+  "baileys": { 
+    "copa": 5.50,
+    "combinado": 7.50 
+  },
+  
+  // Items con precio variable (null)
+  "calamar_rabo": { "default": null }
+}
+```
+
+
+### gestión de datos por el componente ItemPrecios.jsx
+
+```jsx
+import PropTypes from 'prop-types';
+import { useLanguage, usePrecios } from '@hooks';
+
+const ItemPrecios = ({ itemId, formatos }) => {
+  const { translate } = useLanguage();
+  const precios = usePrecios();
+
+  return (
+    <div className="precios">
+      {formatos?.map(formato => {
+        const precio = precios[itemId]?.[formato] ?? precios[itemId]?.default;
+        
+        return (
+          <div key={formato}>
+            <span>{translate(`formatos.${formato}`)}:</span>
+            <span>
+              {precio === null 
+                ? translate('precio_variable') 
+                : `${precio?.toFixed(2)}€`}
+            </span>
+          </div>
+        );
+      })}
+      
+      {!formatos && (
+        <span>
+          {precios[itemId]?.default === null 
+            ? translate('precio_variable') 
+            : `${precios[itemId]?.default?.toFixed(2)}€`}
+        </span>
+      )}
+    </div>
+  );
+};
+// Definición de PropTypes
+ItemPrecios.propTypes = {
+  itemId: PropTypes.string.isRequired,     // ID debe ser string obligatorio
+  formatos: PropTypes.arrayOf(PropTypes.string) // Array de strings opcional
+};
+
+export default ItemPrecios;
+
+
+```
