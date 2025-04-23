@@ -25,6 +25,31 @@ export default defineConfig({
   },
 });
 ```
+---
+
+### Alternativa 
+```jsx
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@componentes': path.resolve(__dirname, './src/componentes'),
+      '@hooks': path.resolve(__dirname, './src/hooks')
+    }
+  }
+});
+```
+En el caso de que ESLint no reconoce variables globales de Node.js (  error `'__dirname' is not defined` ) puede ser debido a que no tengas correctamente instalado las dependencias globales `pnpm install globals --save-dev` o posibles dependencias faltantes `pnpm add -D @vitejs/plugin-react vite`.
+
+si persiste reinstala las dependencias
+```bash
+rm -rf node_modules
+pnpm install --force
+```
 
 ## Estructura de archivo
 Orden recomendado en archivos:
