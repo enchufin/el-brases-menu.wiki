@@ -67,6 +67,8 @@ Orden recomendado en archivos:
 ## Estructura de directorios
 
 tanto components como hooks tienen un index.js con el que poder importar todas las funciones de un directorio en una misma línea 
+**Nota:**
+al utilizar un index.js para importar los componentes o funciones del directorio se han de **importar entre llaves { ... }**
 
 ejermplo:
 ```jsx
@@ -82,7 +84,7 @@ import useLanguage from '@hooks/useLanguage';
 import useGrupo from '@hooks/useGrupo';
 ```
 
-**al utilizar un index.js para importar los componentes o funciones del directorio se han de importar entre llaves { ... }**
+
 
 ## Uso de PropTypes para validación y manejo seguro de props
 
