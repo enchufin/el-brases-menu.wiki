@@ -82,7 +82,7 @@ import useLanguage from '@hooks/useLanguage';
 import useGrupo from '@hooks/useGrupo';
 ```
 
-** al utilizar un index.js para importar los componentes o funciones del directorio se han de importar entre llaves { ... } **
+**al utilizar un index.js para importar los componentes o funciones del directorio se han de importar entre llaves { ... }**
 
 ## Uso de PropTypes para validación y manejo seguro de props
 
